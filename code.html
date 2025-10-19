@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Meriah!</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; margin: 0; overflow-x: hidden; }
+        .page { display: none; min-height: 100vh; } /* Sembunyikan semua halaman */
+        .page.active { display: block; } /* Tampilkan halaman aktif */
+        
+        /* Ornamen Meriah: Latar gradien dan efek */
+        #page1 { background: linear-gradient(to bottom, #ff69b4, #ffe6f7); color: #333; }
+        #page2 { background: linear-gradient(to bottom, #00bfff, #e6f7ff); color: #333; }
+        #page3 { background: linear-gradient(to bottom, #ffa500, #fffacd); color: #333; overflow: hidden; }
+        #page4 { background: linear-gradient(to bottom, #4682b4, #f0f8ff); color: #333; }
+        #page5 { background: linear-gradient(to bottom, #ff69b4, #ffa500); color: white; min-height: 100vh; position: relative; }
+        
+        h1 { font-size: 2.5em; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); margin-bottom: 20px; }
+        p { font-size: 1.2em; margin: 20px 0; }
+        button { background-color: #ff1493; color: white; padding: 15px 30px; border: none; border-radius: 10px; cursor: pointer; margin: 10px; font-size: 1.1em; box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+        button:hover { background-color: #ff69b4; transform: scale(1.05); }
+        input { padding: 10px; margin: 10px; border-radius: 5px; border: 2px solid #ff69b4; font-size: 1em; }
+        #result { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+        
+        /* Ornamen: Animasi balon dan kue */
+        .balloon { position: absolute; width: 50px; height: 70px; background-color: red; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: float 3s ease-in-out infinite; }
+        .balloon:nth-child(2) { background-color: blue; animation-delay: 1s; }
+        .balloon:nth-child(3) { background-color: green; animation-delay: 2s; }
+        .cake { width: 200px; height: 150px; background-color: #d2691e; border-radius: 10px; margin: 20px auto; position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.3); }
+        .cake::before { content: '🎂'; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); font-size: 2em; }
+        
+        /* Ornamen: Confetti jatuh */
+        .confetti { position: absolute; width: 10px; height: 10px; background-color: yellow; animation: fall 5s linear infinite; z-index: -1; }
+        .confetti:nth-child(odd) { background-color: pink; }
+        .confetti:nth-child(3n) { background-color: cyan; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes fall { 0% { transform: translateY(-100vh); } 100% { transform: translateY(100vh); } }
+        
+        /* Ornamen: Sparkle efek */
+        .sparkle { position: absolute; font-size: 2em; animation: sparkle 2s infinite; }
+        .sparkle:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .sparkle:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 2s; }
+        
+        @keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1.2); } }
+        
+        /* Ornamen Lucu: Boneka Beruang, Kucing, Kelinci */
+        .teddy-bear { position: absolute; bottom: 20%; right: 10%; font-size: 4em; animation: bounce 2s infinite; }
+        .cute-cat { position: absolute; top: 30%; left: 10%; font-size: 3em; animation: wiggle 1.5s infinite; }
+        .bunny { position: absolute; bottom: 10%; left: 15%; font-size: 3.5em; animation: hop 1s infinite; }
+        
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes wiggle { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+        @keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        
+        /* Audio player / Embed YouTube */
+        iframe { margin-top: 20px; border: none; width: 300px; height: 200px; }
+    </style>
+    <script>
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            // Tampilkan halaman yang dipilih
+            document.getElementById(pageId).classList.add('active');
+        }
+        function checkDate() {
+            const guess = document.getElementById('dateGuess').value;
+            const correctDate = '2024-12-17'; // Diubah ke tanggal benar: 17-12-2024
+            const result = document.getElementById('result');
+            if (guess === correctDate) {
+                result.innerHTML = 'Benar! Kamu tahu tanggalnya. 🎉 Lanjut!';
+                document.getElementById('nextBtn').style.display = 'inline';
+            } else {
+                result.innerHTML = 'Salah, coba lagi! 😊';
+            }
+        }
+        window.onload = function() {
+            showPage('page1'); // Mulai dari halaman pertama
+            // Tambahkan confetti di halaman 3 dan 5
+            const pagesWithConfetti = ['page3', 'page5'];
+            pagesWithConfetti.forEach(pageId => {
+                const page = document.getElementById(pageId);
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDelay = Math.random() * 5 + 's';
+                    page.appendChild(confetti);
+                }
+            });
+            // Tambahkan sparkle di semua halaman
+            const allPages = document.querySelectorAll('.page');
+            allPages.forEach(page => {
+                for (let i = 0; i < 3; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.innerHTML = '✨';
+                    page.appendChild(sparkle);
+                }
+            });
+        };
+    </script>
+</head>
+<body>
+    <!-- Halaman 1: Ucapan dari Pengirim (Meriah dengan gradien pink dan emoji) -->
+    <div id="page1" class="page active">
+        <h1>🎉 Selamat Ulang Tahun! 🎉</h1>
+        <p>Dari: Muhammad Nizaruddin</p>
+        <p>Semoga di hari yang membahagiakan mu ini, tercipta sebuah kenangan indah yang tak akan terlupakan! 🎂 Mari kita lanjutkan perayaan ini! 🎈</p>
+        <div class="teddy-bear">🧸</div> <!-- Boneka beruang lucu -->
+        <button onclick="showPage('page2')">Lanjut ke Halaman Berikutnya ➡️</button>
+    </div>
+
+    <!-- Halaman 2: Tebak Tanggal (Meriah dengan gradien biru dan confetti ringan) -->
+    <div id="page2" class="page">
+        <h1>🎈 Cluenya Tanggal! 🎈</h1>
+        <p>Masukkan tanggalnya dengan format YYYY-MM-DD (contoh: 1990-05-15). Siap menebak? 😄</p>
+        <input type="date" id="dateGuess">
+        <button onclick="checkDate()">Tebak Sekarang! 🎉</button>
+        <p id="result"></p>
+        <button id="nextBtn" style="display: none;" onclick="showPage('page3')">Lanjut ke Halaman Berikutnya ➡️</button>
+        <button onclick="showPage('page1')">⬅️ Kembali</button>
+    </div>
+
+    <!-- Halaman 3: Animasi Balon atau Kue (Meriah dengan animasi balon, kue, dan confetti) -->
+    <div id="page3" class="page">
+        <h1>🎂 Balon dan Kue Ulang Tahun Untukmu yang Spesial di Hatiku 🎂</h1>
+        <p>Nikmati animasi sederhana ini! Balon melayang dan kue siap disantap! 🎈🍰</p>
+        <div class="balloon"></div>
+        <div class="balloon" style="left: 20%;"></div>
+        <div class="balloon" style="left: 60%;"></div>
+        <div class="cake"></div>
+        <div class="cute-cat">🐱</div> <!-- Kucing menggemaskan -->
+        <button onclick="showPage('page4')">Lanjut ke Halaman Berikutnya ➡️</button>
+        <button onclick="showPage('page2')">⬅️ Kembali</button>
+    </div>
+
+    <!-- Halaman 4: Nama Penerima (Meriah dengan gradien biru dan emoji) -->
+    <div id="page4" class="page">
+        <h1>🎉 Untuk Aaqilah Naurah Rayyani 🎉</h1>
+        <p>Semoga pada tahun ini jauh lebih baik dari tahun sebelumnya, yang penuh badai dan rintangan, menjadi penuh cinta dan kebahagian! Kamu hebat dan aku bangga sama kamu ❤️🎂</p>
+        <button onclick="showPage('page5')">Lanjut ke Halaman Terakhir ➡️</button>
+        <button onclick="showPage('page3')">⬅️ Kembali</button>
+    </div>
+
+    <!-- Halaman 5: Halaman Terakhir (Meriah dengan gradien, confetti, dan lagu) -->
+    <div id="page5" class="page">
+        <h1>🎊 Sekali lagi, Aku Ucapkan 'Selamat Ulang Tahun yang ke-17 Sayangggg' yang Paling Menyenangkan dan Penuh Kenangan Indah 🎊</h1>
+        <p>Dari: Manusia yang Paling Menyayangi Mu</p>
+        <p>Semoga hidupmu penuh warna, kebahagiaan, dan impian yang tercapai. Kamu adalah yang terbaik! 🎉🎂✨</p>
+        <p>Terima kasih telah menjadi bagian dari hidupku. Happy Birthday! 🎈❤️</p>
+        <div class="bunny">🐰</div> <!-- Kelinci imut -->
+        <!-- Embed Lagu Selamat Ulang Tahun Versi Jazz dari YouTube -->
+        <iframe src="https://www.youtube.com/embed/N-oxfC1UY4o" allowfullscreen></iframe>
+        <p>Klik play untuk mendengarkan lagu! 🎶</p>
+        <button onclick="showPage('page1')">Mulai Lagi 🔄</button>
+        <button onclick="showPage('page4')">⬅️ Kembali</button>
+    </div>
+</body>
+</html>
